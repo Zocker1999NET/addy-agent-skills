@@ -87,6 +87,14 @@ update auth.ts
 
 `scope` is the module or area affected — `feat(auth)`, `fix(checkout)` — use it whenever one applies.
 
+**Match the repo's history.** Before choosing a type or scope, look at what the project actually uses:
+
+```bash
+git log --oneline -50
+```
+
+Reuse the types and scopes already in use (`feat(api):`, `fix(auth):`, ...) instead of inventing new ones — consistency with historic commit messages beats the abstract standard. Only introduce a type or scope the history doesn't have when the change genuinely needs it.
+
 **Types:**
 - `feat` — New feature
 - `fix` — Bug fix
