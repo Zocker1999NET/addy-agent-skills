@@ -169,6 +169,8 @@ Five things that will bite you if you skip them:
 
 `semgrep` and `axe` can exit 0 even on findings, so a script alone enforces nothing — add the tool's own fail-on-findings flag (semgrep: `--error`; axe: `--exit`, which fails on any violation level) and verify per the step below before calling a row enforced.
 
+The tool table and the npm wiring below are an example, not a requirement — what matters is that every chosen dimension has a defined guard, and that the guards are easy to run.
+
 Add each one to the project's own script so it's reproducible without an agent:
 
 ```json
