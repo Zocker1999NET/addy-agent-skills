@@ -52,10 +52,10 @@ Each commit does one logical thing:
 ```
 # Good: Each commit is self-contained
 git log --oneline
-a1b2c3d Add task creation endpoint with validation
-d4e5f6g Add task creation form component
-h7i8j9k Connect form to API and add loading state
-m1n2o3p Add task creation tests (unit + integration)
+a1b2c3d feat(api): add task creation endpoint with validation
+d4e5f6g feat(ui): add task creation form component
+h7i8j9k feat(ui): connect form to API and add loading state
+m1n2o3p test(api): add task creation tests (unit + integration)
 
 # Bad: Everything mixed together
 git log --oneline
@@ -64,11 +64,11 @@ x1y2z3a Add task feature, fix sidebar, update deps, refactor utils
 
 ### 3. Descriptive Messages
 
-Commit messages explain the *why*, not just the *what*:
+Follow [Conventional Commits](https://www.conventionalcommits.org): commit messages explain the *why*, not just the *what*:
 
 ```
 # Good: Explains intent
-feat: add email validation to registration endpoint
+feat(auth): add email validation to registration endpoint
 
 Prevents invalid email formats from reaching the database.
 Uses Zod schema validation at the route handler level,
@@ -80,10 +80,12 @@ update auth.ts
 
 **Format:**
 ```
-<type>: <short description>
+<type>(<scope>): <short description>
 
 <optional body explaining why, not what>
 ```
+
+`scope` is the module or area affected — `feat(auth)`, `fix(checkout)` — use it whenever one applies.
 
 **Types:**
 - `feat` — New feature
@@ -99,8 +101,8 @@ Don't combine formatting changes with behavior changes. Don't combine refactors 
 
 ```
 # Good: Separate concerns
-git commit -m "refactor: extract validation logic to shared utility"
-git commit -m "feat: add phone number validation to registration"
+git commit -m "refactor(validation): extract validation logic to shared utility"
+git commit -m "feat(auth): add phone number validation to registration"
 
 # Bad: Mixed concerns
 git commit -m "refactor validation and add phone number field"
