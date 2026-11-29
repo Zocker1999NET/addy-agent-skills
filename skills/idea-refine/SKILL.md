@@ -27,13 +27,6 @@ Refines raw ideas into sharp, actionable concepts worth building through structu
 
 This skill is primarily an interactive dialogue. Invoke it with an idea, and the agent will guide you through the process.
 
-```bash
-# Optional. Run from the project root so this creates ./docs/ideas.
-# <skill-dir> is the directory that contains this SKILL.md
-# (for example .agents/skills/idea-refine or .cursor/skills/idea-refine).
-bash <skill-dir>/scripts/idea-refine.sh
-```
-
 ## Output
 
 The final output is a markdown one-pager saved to `docs/ideas/[idea-name].md` (after user confirmation), containing:
