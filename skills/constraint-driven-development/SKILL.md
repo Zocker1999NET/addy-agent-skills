@@ -167,8 +167,7 @@ Five things that will bite you if you skip them:
 4. **Coverage needs no second test run.** Read the lcov your suite already writes and intersect it with `git diff`. Running the suite twice to get a number is the fastest way to make people hate this.
 5. **Semgrep's registry rules are free to run; check the licence before redistributing them.** `opengrep` is a drop-in fork with the same rule format and JSON output if that matters to your legal team.
 
-`semgrep scan` and `axe` can exit 0 on findings; copy [scripts/quality-gate.mjs](scripts/quality-gate.mjs) into the project's `scripts/` directory to enforce these thresholds.
-Keep the scanner before `&&` so a failed scan stops the command.
+`semgrep` and `axe` can exit 0 even on findings, so a script alone enforces nothing — add the tool's own fail-on-findings flag (semgrep: `--error`; axe: `--exit`, which fails on any violation level) and verify per the step below before calling a row enforced.
 
 Add each one to the project's own script so it's reproducible without an agent:
 
@@ -177,8 +176,8 @@ Add each one to the project's own script so it's reproducible without an agent:
   "scripts": {
     "check:fast": "tsc --noEmit && eslint . && gitleaks dir . --redact --no-banner",
     "check:task": "npm run check:fast && vitest run --coverage",
-    "check:security": "semgrep scan --config p/default --strict --json > semgrep-results.json && node scripts/quality-gate.mjs semgrep semgrep-results.json",
-    "check:a11y": "axe \"$PREVIEW_URL\" --tags wcag2a,wcag2aa,wcag21aa --stdout > axe-results.json && node scripts/quality-gate.mjs axe axe-results.json",
+    "check:security": "semgrep scan --config p/default --strict --error",
+    "check:a11y": "axe \"$PREVIEW_URL\" --tags wcag2a,wcag2aa,wcag21aa --exit",
     "check:full": "npm run check:task && npm run check:security && osv-scanner scan source -r ."
   }
 }
